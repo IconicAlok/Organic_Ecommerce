@@ -19,7 +19,8 @@ aria-hidden="true">
                     </div>
                     <div class="col-md-4">
                         <ul class="list-group">
-                            <li class="list-group-item">Price: <strong class="text-danger৳<span
+                            <li class="list-group-item">Price:
+                                <strong class="text-danger">৳<span
                                         id="pprice"></span> </strong>
                                 <del id="oldprice">৳</del>
                             </li>
@@ -39,7 +40,7 @@ aria-hidden="true">
                             </select>
                         </div>
                         <div class="form-group" id="sizeArea">
-                            <label for="size">Select Size</label>
+                            <label for="size">Select Amount</label>
                             <select class="form-control" id="size" name="size">
                             </select>
                         </div>

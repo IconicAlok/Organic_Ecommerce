@@ -86,13 +86,13 @@
                                                 </a>
                                             </div>
 
-                                            <div class="product-rating">
+                                            {{-- <div class="product-rating">
                                                 <div class="star on"></div>
                                                 <div class="star on"></div>
                                                 <div class="star on "></div>
                                                 <div class="star on"></div>
                                                 <div class="star"></div>
-                                            </div>
+                                            </div> --}}
 
                                             <div class="product-price">
                                                 <span class="sale-price">৳{{ $product->discount_price }}</span>
@@ -110,9 +110,15 @@
                                                         onclick="addToWishlist(this.id)"></i>
                                                 </a>
 
-                                                <a class="quickview" href="#">
+
+                                             
+
+                                                <a class="quickview" href="{{ route('product.details',$product->id) }}">
                                                     <i class="fa fa-eye" aria-hidden="true"></i>
                                                 </a>
+ 
+
+
                                             </div>
                                         </div>
                                     </div>
@@ -143,14 +149,14 @@
                                                         </a>
                                                     </div>
 
-                                                    <div class="product-rating">
+                                                    {{-- <div class="product-rating">
                                                         <div class="star on"></div>
                                                         <div class="star on"></div>
                                                         <div class="star on "></div>
                                                         <div class="star on"></div>
                                                         <div class="star"></div>
                                                         <span class="review-count">(3 Reviews)</span>
-                                                    </div>
+                                                    </div> --}}
 
                                                     <div class="product-price">
                                                         <span class="sale-price">৳{{ $product->discount_price }}</span>

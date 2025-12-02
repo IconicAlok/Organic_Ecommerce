@@ -39,7 +39,7 @@
                             <img src="{{ asset($item->product_thambnail) }}" alt="" style="height: 60px; width:60px;">
                         </td>
                         <td>{{ $item->product_name_en }}</td>
-                        <td>{{ $item->selling_price }}$</td>
+                        <td>{{ $item->selling_price }}৳</td>
                         <td>{{ $item->product_qty }}</td>
                         <td>
                           @if ($item->discount_price == NULL)
@@ -59,18 +59,23 @@
                          <span class="badge badge-pill badge-danger">Deactive</span>
                          @endif
                         </td>
-                        <td>
+                        <td >
 
-                            <a href="{{ route('edit.product', $item->id) }}"
-                                class="btn btn-success"><i class="fa fa-edit"></i></a>
+                          <div style="display: flex">
 
-                            <a href="{{ route('delete.product', $item->id) }}"
-                                class="btn btn-danger" id="#"><i class="fa fa-trash"></i></a>
-                                @if($item->status == 1)
-                                <a href="{{ route('product.deactive',$item->id) }}" class="btn btn-danger" title="Product Deactive Now">DeActive </a>
+                            <a  href="{{ route('edit.product', $item->id) }}"
+                              class="btn btn-success"><i class="fa fa-edit"></i></a>
+
+                          <a style="margin-left:6px " href="{{ route('delete.product', $item->id) }}"
+                              class="btn btn-danger" id="#"><i class="fa fa-trash"></i></a>
+                            </div><br>
+
+                              @if($item->status == 1)
+                              <a href="{{ route('product.deactive',$item->id) }}" class="btn btn-danger" title="Product Deactive Now">DeActive </a>                         
                              @else
                              <a href="{{ route('product.active',$item->id) }}" class="btn btn-success" title="Product Active Now">Active</a>
                              @endif
+                             
                         </td>
                       </tr>
                       @endforeach
@@ -86,4 +91,11 @@
     </div>
 
     @endsection
+
+
+
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-up" viewBox="0 0 16 16">
+      <path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5z"/>
+    </svg>
 

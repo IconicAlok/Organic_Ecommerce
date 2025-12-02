@@ -83,7 +83,7 @@
                                             </a>
                                         </div>
 
-                                        <div class="product-countdown" data-date="2018/11/28">
+                                        <div data-date="2018/11/28">
                                         </div>
 
                                         <div class="product-title">
@@ -92,13 +92,7 @@
                                             </a>
                                         </div>
 
-                                        {{-- <div class="product-rating">
-                                            <div class="star on"></div>
-                                            <div class="star on"></div>
-                                            <div class="star on "></div>
-                                            <div class="star on"></div>
-                                            <div class="star"></div>
-                                        </div> --}}
+                        
 
                                         <div class="product-price">
                                             <span class="sale-price">৳{{ $hot_deal->discount_price }}</span>
@@ -116,7 +110,7 @@
                                                     onclick="addToWishlist(this.id)"></i>
                                             </a>
 
-                                            <a class="quickview" href="#">
+                                            <a class="quickview" href="{{ route('product.details',$hot_deal->id) }}">
                                                 <i class="fa fa-eye" aria-hidden="true"></i>
                                             </a>
                                         </div>
@@ -180,7 +174,7 @@
                                 <div role="tabpanel" class="tab-pane fade in active" id="featured">
                                     <div class="products owl-theme owl-carousel">
                                         @php
-                                            $products = App\Models\Admin\Product::where('featured','1')->get();
+                                            $products = App\Models\Admin\Product::where('featured','1')->where('status',1)->get();
                                         @endphp
                                         @foreach ($products as $product)
                                         <div class="product-item">
@@ -215,12 +209,13 @@
                                                     <i class="fa fa-shopping-basket" aria-hidden="true"></i>
                                                 </a>
 
+                        
                                                 <a class="add-wishlist" href="#">
                                                     <i class="fa fa-heart" aria-hidden="true" id="{{ $product->id }}"
                                                         onclick="addToWishlist(this.id)"></i>
                                                 </a>
 
-                                                <a class="quickview" href="#">
+                                                <a class="quickview" href="{{ route('product.details',$product->id) }}">
                                                     <i class="fa fa-eye" aria-hidden="true"></i>
                                                 </a>
                                             </div>
@@ -233,7 +228,7 @@
                                 <div role="tabpanel" class="tab-pane fade" id="specialDeal">
                                     <div class="products owl-theme owl-carousel">
                                         @php
-                                             $products = App\Models\Admin\Product::where('special_deals','1')->get();
+                                             $products = App\Models\Admin\Product::where('special_deals','1')->where('status',1)->get();
                                         @endphp
                                             @foreach ($products as $product)
                                             <div class="product-item">
@@ -273,7 +268,7 @@
                                                             onclick="addToWishlist(this.id)"></i>
                                                     </a>
 
-                                                    <a class="quickview" href="#">
+                                                    <a class="quickview" href="{{ route('product.details',$product->id) }}">
                                                         <i class="fa fa-eye" aria-hidden="true"></i>
                                                     </a>
                                                 </div>
@@ -306,7 +301,7 @@
                                 <div class="block-content">
                                     <div class="products owl-theme owl-carousel">
                                         @php
-                                            $fruits = App\Models\Admin\Product::where('subcategory_id','35')->limit(4)->get();
+                                            $fruits = App\Models\Admin\Product::where('subcategory_id','35')->where('status',1)->limit(4)->get();
                                         @endphp
                                         @foreach ($fruits as $fruit)
                                             <div class="product-item">
@@ -338,7 +333,7 @@
                                                             onclick="addToWishlist(this.id)"></i>
                                                     </a>
 
-                                                    <a class="quickview" href="#">
+                                                    <a class="quickview" href="{{ route('product.details',$fruit->id) }}">
                                                         <i class="fa fa-eye" aria-hidden="true"></i>
                                                     </a>
                                                 </div>
@@ -356,7 +351,7 @@
                                 </div>
 
                                 @php
-                                    $honeys = App\Models\Admin\Product::where('subcategory_id','43')->limit(4)->get();
+                                    $honeys = App\Models\Admin\Product::where('subcategory_id','43')->where('status',1)->limit(4)->get();
                                 @endphp
 
                                 <div class="block-content">
@@ -392,7 +387,7 @@
                                                         onclick="addToWishlist(this.id)"></i>
                                                 </a>
 
-                                                <a class="quickview" href="#">
+                                                <a class="quickview" href="{{ route('product.details',$honey->id) }}">
                                                     <i class="fa fa-eye" aria-hidden="true"></i>
                                                 </a>
                                             </div>
@@ -435,7 +430,7 @@
                         <div class="block-content">
                             <div class="products owl-theme owl-carousel">
                                     @php
-                                        $recent_products = App\Models\Admin\Product::orderBy('id', 'DESC')->limit(5)->get();
+                                        $recent_products = App\Models\Admin\Product::orderBy('id', 'DESC')->where('status',1)->limit(5)->get();
                                     @endphp
                                     @foreach ($recent_products as $recent_product)
                                     <div class="product-item">
@@ -476,9 +471,13 @@
                                                         onclick="addToWishlist(this.id)"></i>
                                                 </a>
 
-                                                <a class="quickview" href="#">
+                                                <a class="quickview" href="{{ route('product.details',$recent_product->id) }}">
                                                     <i class="fa fa-eye" aria-hidden="true"></i>
                                                 </a>
+
+                                                {{-- <a class="quickview" href="#">
+                                                    <i class="fa fa-eye" aria-hidden="true"></i>
+                                                </a> --}}
                                             </div>
                                         </div>
                                     </div>

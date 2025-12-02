@@ -8,7 +8,7 @@
             <div class="col-4">
                 <b>Name:  {{ Auth::user()->name }}</b><br>
                 <b>Email: {{ Auth::user()->email }}</b><br>
-                <b>Phone: {{ $order_phone->phone }}</b><br>
+                <b>Phone: {{ optional($order_phone)->phone }}</b><br>
             </div>
         </div><br>
         <h2 class="text-center bg-success">My Orders</h2>
@@ -45,13 +45,18 @@
                                     <td>{{ $order->amount }}</td>
                                     <td>
                                             @if ($order->status == 0)
-                                            <p class="btn-sm btn-danger" style="text-align: center;">Pending</p>
+                                            <p class="btn-sm btn-primary" style="text-align: center;">Pending</p>
+                                            <form action="{{route('user.cancel',$order->id)}}" method="POST">
+                                                @csrf
+                                                <button class="btn-sm btn-danger" style="text-align: center;">Cancel</button>
+                                               
+                                            </form>
                                             @elseif ($order->status == 1)
                                             <p class="btn-sm btn-primary" style="text-align: center;">Processing</p>
                                             @elseif ($order->status == 2)
                                                 <p class="btn-sm btn-success" style="text-align: center;">Delivered</p>
                                             @endif
-                                            <a href="{{ route('user.profile.order.items',$order->id) }}" class="btn-sm btn-warning">Details</a>
+                                            <a href="{{ route('user.profile.order.items',$order->id) }}" class="btn-sm btn-info">Details</a>
                                     </td>
                                 </tr>
                             @endforeach

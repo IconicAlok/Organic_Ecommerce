@@ -23,14 +23,14 @@ class CheckoutController extends Controller
     //get district with ajax
     public function getDistrictWithAjax($division_id)
     {
-        $ship = ShipDistrict::where('division_id', $division_id)->orderBy('district_name', 'ASC')->get();
+        $ship = ShipDistrict::where('division_id', $division_id)->orderBy('district_name', 'Desc')->get();
         return json_encode($ship);
     }
 
     //  get state with ajax
     public function getStateWithAjax($district_id)
     {
-        $ship = ShipState::where('district_id', $district_id)->orderBy('state_name', 'ASC')->get();
+        $ship = ShipState::where('district_id', $district_id)->orderBy('state_name', 'Desc')->get();
         return json_encode($ship);
     }
 
@@ -42,7 +42,7 @@ class CheckoutController extends Controller
             'district_id' => 'required',
             'state_id' => 'required',
             'shipping_email' => 'required | email',
-            'shipping_phone' => 'required|numeric|regex:/[0-9]{8}/',
+            'shipping_phone' => 'required|numeric|digits_between:8,11', 
             'post_code' => 'required',
             'payment_method' => 'required',
         ]);
@@ -114,7 +114,7 @@ class CheckoutController extends Controller
     public function SubcategoryProduct($id)
     {
         $subcategory = Subcategory::find($id);
-        $products = Product::where('subcategory_id', $id)->get();
+        $products = Product::where('subcategory_id', $id)->where('status',1)->get();
         $products_count = Product::where('subcategory_id', $id)->count();
         return view('frontend.subcategory_product', compact('products', 'subcategory','products_count'));
     }
@@ -122,7 +122,7 @@ class CheckoutController extends Controller
     public function CategoryProduct($id)
     {
         $category = Category::find($id);
-        $products = Product::where('category_id', $id)->get();
+        $products = Product::where('category_id', $id)->where('status',1)->get();
         $products_count = Product::where('category_id', $id)->count();
         return view('frontend.category_product', compact('products', 'category','products_count'));
     }
